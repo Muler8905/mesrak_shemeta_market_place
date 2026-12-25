@@ -1,0 +1,27 @@
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #17152f;
+  background: #f8f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-ink: #17152f;
+  --color-muted: #6f6c84;
+  --color-purple: #5724dc;
+  --color-purple-deep: #24105c;
+  --color-purple-dark: #351481;
+  --color-lavender: #f0edff;
+  --color-lavender-strong: #e4ddff;
+  --color-border: #e3e0f1;
+  --color-surface: #ffffff;
+  --color-canvas: #f8f8fc;
+  --color-yellow: #ffd443;
+  --color-green: #159b63;
+  --color-red: #e84b57;
+  --shadow-soft: 0 8px 24px rgb(42 25 91 / 7%);
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --content-max: 1680px;
+}
