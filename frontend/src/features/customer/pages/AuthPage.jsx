@@ -10,7 +10,6 @@ import {
   Search,
   ShoppingBag,
   ShoppingCart,
-  Truck,
   UserRound,
 } from 'lucide-react';
 import styles from './AuthPage.module.css';
@@ -73,10 +72,6 @@ export default function AuthPage() {
         </label>
 
         <div className={styles.headerActions}>
-          <div className={styles.shipping}>
-            <Truck size={29} />
-            <span><strong>Free shipping</strong><small>On orders over $50</small></span>
-          </div>
           <button className={styles.iconButton} type="button" aria-label="Notifications">
             <Bell size={21} />
             <span className={styles.notificationDot}>2</span>
@@ -104,18 +99,7 @@ export default function AuthPage() {
             <h1>{isRegister ? 'Join Mesrak Market' : 'Welcome Back!'}</h1>
             <p>{isRegister ? 'Create your account and start shopping today!' : 'Sign in to continue your smart shopping journey'}</p>
 
-            <div className={styles.promoArt} aria-hidden="true">
-              <div className={styles.giftTag}>%</div>
-              <div className={styles.cartGroup}>
-                <div className={styles.bagBag}>🛍️</div>
-                <div className={styles.shoppingCartIcon}>🛒</div>
-              </div>
-              <div className={styles.heartTag}>♥</div>
-            </div>
-          </aside>
-
-          {isRegister ? (
-            <section className={styles.formPanel} aria-labelledby="register-heading">
+            {isRegister ? (
               <div className={styles.storeArt} aria-hidden="true">
                 <div className={styles.storeAwning}><i /><i /><i /><i /><i /></div>
                 <div className={styles.storeBody}>
@@ -124,7 +108,20 @@ export default function AuthPage() {
                 </div>
                 <div className={styles.storeStand}><span /><span /></div>
               </div>
+            ) : (
+              <div className={styles.promoArt} aria-hidden="true">
+                <div className={styles.giftTag}>%</div>
+                <div className={styles.cartGroup}>
+                  <div className={styles.bagBag}>🛍️</div>
+                  <div className={styles.shoppingCartIcon}>🛒</div>
+                </div>
+                <div className={styles.heartTag}>♥</div>
+              </div>
+            )}
+          </aside>
 
+          {isRegister ? (
+            <section className={styles.formPanel} aria-labelledby="register-heading">
               <div className={styles.formColumn}>
                 <h2 id="register-heading">Create Account</h2>
                 <p className={styles.formSubtitle}>Join Mesrak Market and enjoy smart shopping</p>

@@ -171,8 +171,8 @@
 .authGrid {
   display: grid;
   grid-template-columns: minmax(300px, 1fr) minmax(330px, 1.03fr);
-  width: min(1140px, 100%);
-  min-height: 610px;
+  width: min(980px, 100%);
+  min-height: 590px;
   overflow: hidden;
   background: #fff;
   border: 1px solid #eeecf5;
