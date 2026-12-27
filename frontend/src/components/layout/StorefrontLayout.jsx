@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Bell,
   ChevronDown,
@@ -32,6 +33,7 @@ const navigation = [
 
 export default function StorefrontLayout({ children, cartCount, search, onSearch }) {
   const [active, setActive] = useState('Home');
+  const navigateTo = useNavigate();
 
   function navigate(label, target) {
     setActive(label);
@@ -71,7 +73,7 @@ export default function StorefrontLayout({ children, cartCount, search, onSearch
             <Bell size={21} />
             <span className={styles.notificationDot}>2</span>
           </button>
-          <button className={styles.accountButton} type="button">
+          <button className={styles.accountButton} type="button" onClick={() => navigateTo('/login')}>
             <span className={styles.avatar}><UserRound size={18} /></span>
             <span className={styles.accountName}>Hello, Muluken</span>
             <ChevronDown size={15} />
