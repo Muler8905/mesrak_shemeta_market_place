@@ -13,6 +13,7 @@ import {
   ShoppingBasket,
   Smartphone,
   SprayCan,
+  Sparkles,
   Star,
   Volleyball,
 } from 'lucide-react';
