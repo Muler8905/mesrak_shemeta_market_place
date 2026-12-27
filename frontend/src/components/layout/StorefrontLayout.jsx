@@ -3,6 +3,7 @@ import {
   Bell,
   ChevronDown,
   CircleHelp,
+  Truck,
   Grid2X2,
   Heart,
   House,
@@ -58,25 +59,21 @@ export default function StorefrontLayout({ children, cartCount, search, onSearch
             value={search}
             onChange={(event) => onSearch(event.target.value)}
           />
-          <Search size={20} aria-hidden="true" />
+          <span className={styles.searchButton}><Search size={19} aria-hidden="true" /></span>
         </label>
 
         <div className={styles.headerActions}>
           <div className={styles.shipping}>
-            <span className={styles.truck}>↗</span>
+            <Truck className={styles.truck} size={29} aria-hidden="true" />
             <span><strong>Free shipping</strong><small>On orders over $50</small></span>
           </div>
           <button className={styles.iconButton} type="button" aria-label="Notifications">
             <Bell size={21} />
             <span className={styles.notificationDot}>2</span>
           </button>
-          <button className={styles.cartButton} type="button" aria-label={`Cart, ${cartCount} items`}>
-            <ShoppingCart size={22} />
-            {cartCount > 0 && <span className={styles.cartCount}>{cartCount}</span>}
-          </button>
           <button className={styles.accountButton} type="button">
             <span className={styles.avatar}><UserRound size={18} /></span>
-            <span className={styles.accountName}>Welcome, Muluken</span>
+            <span className={styles.accountName}>Hello, Muluken</span>
             <ChevronDown size={15} />
           </button>
         </div>
@@ -84,38 +81,39 @@ export default function StorefrontLayout({ children, cartCount, search, onSearch
 
       <div className={styles.body}>
         <aside className={styles.sidebar} aria-label="Main navigation">
-          <nav className={styles.navList}>
-            {navigation.map(({ label, icon: Icon, target, future }) => (
-              <button
-                className={`${styles.navItem} ${active === label ? styles.navActive : ''} ${future ? styles.navFuture : ''}`}
-                type="button"
-                key={label}
-                onClick={() => navigate(label, target)}
-                aria-current={active === label ? 'page' : undefined}
-                aria-disabled={future || undefined}
-              >
-                <Icon size={19} strokeWidth={2.1} />
-                <span>{label}</span>
-                {label === 'My Cart' && cartCount > 0 && <span className={styles.navCount}>{cartCount}</span>}
-              </button>
-            ))}
-          </nav>
+          <div className={styles.navigationPanel}>
+            <nav className={styles.navList}>
+              {navigation.map(({ label, icon: Icon, target, future }) => (
+                <button
+                  className={`${styles.navItem} ${active === label ? styles.navActive : ''} ${future ? styles.navFuture : ''}`}
+                  type="button"
+                  key={label}
+                  onClick={() => navigate(label, target)}
+                  aria-current={active === label ? 'page' : undefined}
+                  aria-disabled={future || undefined}
+                >
+                  <Icon size={19} strokeWidth={2.1} />
+                  <span>{label}</span>
+                  {label === 'My Cart' && cartCount > 0 && <span className={styles.navCount}>{cartCount}</span>}
+                </button>
+              ))}
+            </nav>
 
-          <div className={styles.navDivider} />
-          <button className={styles.navItem} type="button" onClick={() => navigate('Help & Support')}>
-            <CircleHelp size={19} />
-            <span>Help &amp; Support</span>
-          </button>
-          <button className={styles.navItem} type="button" onClick={() => navigate('Settings')}>
-            <Settings size={19} />
-            <span>Settings</span>
-          </button>
+            <div className={styles.navDivider} />
+            <button className={styles.navItem} type="button" onClick={() => navigate('Help & Support')}>
+              <CircleHelp size={19} />
+              <span>Help &amp; Support</span>
+            </button>
+            <button className={styles.navItem} type="button" onClick={() => navigate('Settings')}>
+              <Settings size={19} />
+              <span>Settings</span>
+            </button>
+          </div>
 
           <div className={styles.promo}>
-            <span className={styles.promoSparkle}>✦</span>
-            <strong>A little something<br />for your first order</strong>
-            <span>Enjoy 10% off today</span>
-            <button type="button" onClick={() => navigate('Best Deals', 'trending')}>Shop deals <span>→</span></button>
+            <span className={styles.promoGift} aria-hidden="true">🎁</span>
+            <strong>Get 10% OFF<br />on your first order!</strong>
+            <button type="button" onClick={() => navigate('Best Deals', 'trending')}>Shop Now <span>→</span></button>
           </div>
         </aside>
 

@@ -1,5 +1,5 @@
 export const categories = [
-  { label: 'All categories', icon: 'grid' },
+  { label: 'All Categories', icon: 'grid' },
   { label: 'Electronics', icon: 'laptop' },
   { label: 'Fashion', icon: 'shirt' },
   { label: 'Home & Living', icon: 'house' },
@@ -8,6 +8,7 @@ export const categories = [
   { label: 'Sports', icon: 'volleyball' },
   { label: 'Toys & Games', icon: 'car' },
   { label: 'Groceries', icon: 'basket' },
+  { label: 'More', icon: 'more' },
 ];
 
 export const products = [

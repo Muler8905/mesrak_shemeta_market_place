@@ -8,9 +8,9 @@
   top: 0;
   display: flex;
   align-items: center;
-  gap: 28px;
-  min-height: 72px;
-  padding: 0 28px;
+  gap: 20px;
+  min-height: 55px;
+  padding: 0 36px;
   color: #fff;
   background: linear-gradient(105deg, #24105c 0%, #351481 62%, #24105c 100%);
   box-shadow: 0 3px 14px rgb(24 12 60 / 18%);
@@ -18,7 +18,7 @@
 
 .brand {
   display: flex;
-  flex: 0 0 255px;
+  flex: 0 0 195px;
   align-items: center;
   gap: 11px;
   min-width: 0;
@@ -26,8 +26,8 @@
 
 .brandMark {
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   place-items: center;
   color: #4c20c6;
   background: linear-gradient(145deg, #ffe989, #ffbf32);
@@ -57,10 +57,10 @@
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  max-width: 600px;
+  max-width: 475px;
   min-width: 140px;
-  height: 40px;
-  padding: 0 13px 0 16px;
+  height: 35px;
+  padding: 0 0 0 14px;
   color: var(--color-purple);
   background: #fff;
   border-radius: 10px;
@@ -74,6 +74,16 @@
   border: 0;
   outline: 0;
   font-size: 13px;
+}
+
+.searchButton {
+  display: grid;
+  flex: 0 0 47px;
+  height: 35px;
+  place-items: center;
+  color: #fff;
+  background: #5724dc;
+  border-radius: 0 9px 9px 0;
 }
 
 .searchBox input::placeholder {
@@ -101,19 +111,11 @@
 }
 
 .truck {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
+  flex: 0 0 auto;
   color: #b9d9ff;
-  border: 2px solid #b9d9ff;
-  border-radius: 9px;
-  font-size: 19px;
-  font-weight: 800;
 }
 
 .iconButton,
-.cartButton,
 .accountButton {
   position: relative;
   display: flex;
@@ -143,13 +145,6 @@
   font-weight: 800;
 }
 
-.cartCount {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 10px;
-}
-
 .accountButton {
   gap: 8px;
   padding-right: 0;
@@ -170,31 +165,40 @@
 
 .body {
   display: grid;
-  grid-template-columns: 226px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 10px;
   max-width: var(--content-max);
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - 55px);
   margin: 0 auto;
-  padding: 18px;
+  padding: 11px;
 }
 
 .sidebar {
   position: sticky;
-  top: 90px;
+  top: 66px;
   display: flex;
-  height: calc(100vh - 108px);
-  min-height: 570px;
+  height: fit-content;
+  min-height: 0;
   flex-direction: column;
-  padding: 11px;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.navigationPanel {
+  padding: 10px 6px;
   background: #fff;
   border: 1px solid #eeecf5;
-  border-radius: 14px;
+  border-radius: 13px;
   box-shadow: var(--shadow-soft);
 }
 
 .navList {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 
 .navItem {
@@ -202,15 +206,15 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 40px;
-  padding: 0 11px;
+  min-height: 35px;
+  padding: 0 8px;
   color: #25223d;
   background: transparent;
   border: 0;
   border-radius: 8px;
   cursor: pointer;
   text-align: left;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -248,7 +252,7 @@
 
 .navDivider {
   height: 1px;
-  margin: 12px 6px;
+  margin: 9px 5px;
   background: var(--color-border);
 }
 
@@ -256,29 +260,24 @@
   display: grid;
   gap: 8px;
   justify-items: center;
-  margin-top: auto;
-  padding: 18px 12px 15px;
+  margin-top: 0;
+  padding: 11px 10px 13px;
   color: #fff;
   background: linear-gradient(145deg, #792fea, #3916a2 78%);
   border-radius: 12px;
   text-align: center;
 }
 
-.promoSparkle {
-  color: var(--color-yellow);
-  font-size: 25px;
-  line-height: 1;
+.promoGift {
+  font-size: 53px;
+  line-height: 1.05;
+  filter: drop-shadow(0 5px 3px rgb(26 11 84 / 24%));
 }
 
 .promo strong {
   font-family: Manrope, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.3;
-}
-
-.promo > span:not(.promoSparkle) {
-  color: #e5ddff;
-  font-size: 11px;
 }
 
 .promo button {
@@ -327,8 +326,8 @@
   }
 
   .body {
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 13px;
+    grid-template-columns: 158px minmax(0, 1fr);
+    gap: 10px;
     padding: 13px;
   }
 }
@@ -363,7 +362,11 @@
 
   .searchBox {
     height: 36px;
-    padding: 0 9px;
+    padding: 0 0 0 9px;
+  }
+
+  .searchButton {
+    height: 36px;
   }
 
   .searchBox input {
@@ -390,8 +393,18 @@
     height: auto;
     min-height: 0;
     margin-bottom: 13px;
-    padding: 7px;
+    padding: 0;
     overflow: auto hidden;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .navigationPanel {
+    display: flex;
+    width: max-content;
+    gap: 3px;
+    padding: 7px;
     border-radius: 10px;
   }
 
@@ -415,8 +428,8 @@
     height: 16px;
   }
 
-  .sidebar > .navItem,
   .navDivider,
+  .navigationPanel > .navItem,
   .promo {
     display: none;
   }
